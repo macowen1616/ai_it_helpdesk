@@ -48,7 +48,21 @@
         .brand-name { color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .01em; }
         .brand-subtitle { margin-top: 3px; color: #8fa1b7; font-size: 11px; }
         .nav-label { margin: 43px 10px 12px; color: #8192a8; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-        .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; color: #fff; background: rgba(255,255,255,.09); border-radius: 9px; font-size: 13px; font-weight: 600; }
+        .nav-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 13px 14px;
+                margin-bottom: 10px;
+                color: #fff;
+                background: rgba(255,255,255,.09);
+                border-radius: 9px;
+                font-size: 13px;
+                font-weight: 600;
+            }
+        .nav-item[hidden] {
+    display: none !important;
+}
         .nav-item svg { width: 17px; height: 17px; color: #b5ecd7; }
         .sidebar-spacer { flex: 1; }
         .sidebar-note { padding: 16px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: rgba(255,255,255,.04); }
@@ -108,6 +122,188 @@
 
         .ask-card, .answer-card { border: 1px solid var(--line); border-radius: 15px; background: var(--paper); box-shadow: var(--shadow); }
         .ask-card { padding: 22px; }
+
+/* Admin ticket cards */
+.ticket-card {
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.ticket-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.ticket-subject {
+    margin: 0;
+    font-size: 19px;
+    color: var(--ink);
+}
+
+.ticket-id {
+    color: #718096;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ticket-badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.ticket-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Priority colors */
+.priority-low {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.priority-normal {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.priority-high {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.priority-urgent {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Status colors */
+.status-open {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-in-progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-waiting-on-employee {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.status-resolved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-closed {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.ticket-description {
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.ticket-details,
+.ticket-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.ticket-status-section {
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.ticket-status-section label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ticket-status-section select {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+
+/* Admin Dashboard Ticket Overview */
+.overview-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 28px 0 16px;
+}
+
+.ticket-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.overview-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.overview-card p {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.overview-card h2 {
+    color: var(--ink);
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .ticket-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .ticket-overview {
+        grid-template-columns: 1fr;
+    }
+}
+
+
         .field-label { display: block; margin: 0 0 10px; color: #354459; font-size: 12px; font-weight: 650; }
         textarea { display: block; width: 100%; min-height: 118px; resize: vertical; padding: 15px 16px; border: 1px solid #dce3eb; border-radius: 10px; outline: none; color: var(--ink); background: #fcfdff; font: inherit; font-size: 14px; line-height: 1.6; transition: border-color .15s, box-shadow .15s; }
         textarea::placeholder { color: #9aa7b6; }
@@ -217,7 +413,7 @@
 </div>
 </header>
 
-            <section class="content" aria-labelledby="page-title">
+            <section class="content page-section" id="assistant-page" aria-labelledby="page-title">
                 <p class="eyebrow" id="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> <span id="eyebrow-text">IT support, made simpler</span></p>
                 <h1 id="page-title">How can we help?</h1>
                 <p class="intro" id="intro">Describe the issue you’re having. The assistant will look through the IT knowledge base and share the most relevant guidance.</p>
@@ -228,8 +424,8 @@
                     <div class="form-footer">
 <div class="privacy-note" id="privacy-note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="1.8" stroke-linecap="round"
-         stroke-linejoin="round" aria-hidden="true">
+        stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
         <rect x="5" y="10" width="14" height="11" rx="2"/>
         <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
         <path d="M12 14v3"/>
@@ -263,11 +459,159 @@
                         <div id="source"></div>
                     </div>
                 </section>
+                </section>
+
+            <!-- My Tickets Page -->
+            <section class="content page-section" id="tickets-page" style="display: none;">
+                <p class="eyebrow">Ticket management</p>
+                <h1>My Tickets</h1>
+                <p class="intro">View your submitted support requests and track their progress.</p>
+
+                <div id="my-tickets-list"></div>
             </section>
+
+            <!-- Submit a Ticket Page -->
+            <section class="content page-section" id="new-ticket-page" style="display: none;">
+                <p class="eyebrow">IT support request</p>
+                <h1>Submit a Ticket</h1>
+                <p class="intro">Describe your issue and our IT team will review your request.</p>
+
+                <div id="ticket-form-container">
+    <form class="ask-card" id="ticket-form">
+
+        <label class="field-label" for="ticket-subject">
+            Subject
+        </label>
+        <input
+            type="text"
+            id="ticket-subject"
+            placeholder="Briefly describe your issue"
+            required
+        >
+
+        <label class="field-label" for="ticket-description">
+            Description
+        </label>
+        <textarea
+            id="ticket-description"
+            placeholder="Explain what is happening..."
+            required
+        ></textarea>
+
+        <label class="field-label" for="ticket-category">
+            Category
+        </label>
+        <select id="ticket-category">
+            <option value="General">General</option>
+            <option value="Network">Network</option>
+            <option value="Hardware">Hardware</option>
+            <option value="Software">Software</option>
+            <option value="Account">Account</option>
+        </select>
+
+        <label class="field-label" for="ticket-priority">
+            Priority
+        </label>
+        <select id="ticket-priority">
+            <option value="Low">Low</option>
+            <option value="Normal" selected>Normal</option>
+            <option value="High">High</option>
+            <option value="Urgent">Urgent</option>
+        </select>
+
+        <div class="form-footer">
+            <div id="ticket-message"></div>
+            <button class="submit-button" type="submit">
+                Submit Ticket
+            </button>
+        </div>
+
+    </form>
+</div>
+
+</section>
+
+<!-- Admin Dashboard Page -->
+<section class="content page-section" id="admin-page" style="display: none;">
+    <p class="eyebrow">Administration</p>
+    <h1>Admin Dashboard</h1>
+    <p class="intro">Review employee support requests and manage ticket statuses.</p>
+
+    <!-- Ticket Overview -->
+    <h2 class="overview-heading">Ticket Overview</h2>
+
+    <div class="ticket-overview">
+        <div class="overview-card">
+            <p>Total Tickets</p>
+            <h2 id="total-tickets">0</h2>
+        </div>
+
+        <div class="overview-card">
+            <p>Open</p>
+            <h2 id="open-tickets">0</h2>
+        </div>
+
+        <div class="overview-card">
+            <p>In Progress</p>
+            <h2 id="in-progress-tickets">0</h2>
+        </div>
+
+        <div class="overview-card">
+            <p>Resolved</p>
+            <h2 id="resolved-tickets">0</h2>
+        </div>
+    </div>
+
+    <!-- All Support Tickets -->
+    <h2 class="overview-heading">All Support Tickets</h2>
+    <div id="admin-tickets-list"></div>
+</section>
+
+
         </main>
     </div>
 
     <script>
+        // Dashboard page navigation
+const navItems = document.querySelectorAll(".nav-item[data-page]");
+
+const pages = {
+    "assistant": document.getElementById("assistant-page"),
+    "tickets": document.getElementById("tickets-page"),
+    "new-ticket": document.getElementById("new-ticket-page"),
+    "admin": document.getElementById("admin-page")
+};
+
+navItems.forEach((item) => {
+    item.addEventListener("click", () => {
+        const selectedPage = item.dataset.page;
+
+        // Prevent employees from opening the admin page
+        if (selectedPage === "admin" && adminNav.hidden) {
+            return;
+        }
+
+        // Hide all pages
+        Object.values(pages).forEach((page) => {
+            page.style.display = "none";
+        });
+
+        // Show selected page
+        pages[selectedPage].style.display = "block";
+        if (selectedPage === "tickets") {
+    loadMyTickets();
+}
+if (selectedPage === "admin") {
+    loadAdminTickets();
+}
+        // Update active sidebar item
+        navItems.forEach((navItem) => {
+            navItem.classList.remove("active");
+        });
+
+        item.classList.add("active");
+    });
+});
         const form = document.getElementById("question-form");
         const questionInput = document.getElementById("question");
         const languageSelect = document.getElementById("language-select");
@@ -523,6 +867,345 @@ function updateLanguage() {
                 answerBody.setAttribute("aria-busy", "false");
             }
         }
+
+        // Load tickets submitted by the current employee
+
+async function loadMyTickets() {
+    const ticketsList = document.getElementById("my-tickets-list");
+
+    ticketsList.textContent = "Loading your tickets...";
+
+    try {
+        const response = await fetch("/tickets");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to load tickets.");
+        }
+
+        
+        
+        if (data.tickets.length === 0) {
+            ticketsList.textContent = "You haven't submitted any tickets yet.";
+            return;
+        }
+
+        ticketsList.innerHTML = "";
+
+        data.tickets.forEach((ticket) => {
+            const ticketCard = document.createElement("div");
+            ticketCard.className = "ticket-card";
+
+            // Ticket header
+            const header = document.createElement("div");
+            header.className = "ticket-card-header";
+
+            const title = document.createElement("h2");
+            title.className = "ticket-subject";
+            title.textContent = ticket.subject;
+
+            const ticketId = document.createElement("span");
+            ticketId.className = "ticket-id";
+            ticketId.textContent = `#${ticket.id}`;
+
+            header.append(title, ticketId);
+
+            // Priority and status badges
+            const badges = document.createElement("div");
+            badges.className = "ticket-badges";
+
+            const priority = document.createElement("span");
+            priority.className = `ticket-badge priority-${ticket.priority.toLowerCase()}`;
+            priority.textContent = ticket.priority;
+
+            const status = document.createElement("span");
+            status.className = `ticket-badge status-${ticket.status.toLowerCase().replaceAll(" ", "-")}`;
+            status.textContent = ticket.status;
+
+            badges.append(priority, status);
+
+            // Description
+            const description = document.createElement("p");
+            description.className = "ticket-description";
+            description.textContent = ticket.description;
+
+            // Category information
+            const details = document.createElement("div");
+            details.className = "ticket-details";
+
+            const category = document.createElement("span");
+            category.textContent = `Category: ${ticket.category}`;
+
+            details.appendChild(category);
+
+            // Ticket dates
+            const dates = document.createElement("div");
+            dates.className = "ticket-dates";
+
+            const created = document.createElement("span");
+            created.textContent = `Submitted: ${ticket.created_at}`;
+
+            const updated = document.createElement("span");
+            updated.textContent = `Last updated: ${ticket.updated_at}`;
+
+            dates.append(created, updated);
+
+            // Assemble ticket card
+            ticketCard.append(
+                header,
+                badges,
+                description,
+                details,
+                dates
+            );
+
+            ticketsList.appendChild(ticketCard);
+        });
+
+    } catch (error) {
+        ticketsList.textContent = error.message;
+    }
+}
+
+// Load all tickets for the admin dashboard
+async function loadAdminTickets() {
+    const ticketsList = document.getElementById("admin-tickets-list");
+
+    ticketsList.textContent = "Loading all tickets...";
+
+    try {
+        const response = await fetch("/admin/tickets");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to load tickets.");
+        }
+
+        
+// Update ticket overview numbers
+const totalTickets = data.tickets.length;
+
+const openTickets = data.tickets.filter(
+    (ticket) => ticket.status === "Open"
+).length;
+
+const inProgressTickets = data.tickets.filter(
+    (ticket) => ticket.status === "In Progress"
+).length;
+
+const resolvedTickets = data.tickets.filter(
+    (ticket) => ticket.status === "Resolved"
+).length;
+
+// Display the numbers
+document.getElementById("total-tickets").textContent = totalTickets;
+document.getElementById("open-tickets").textContent = openTickets;
+document.getElementById("in-progress-tickets").textContent = inProgressTickets;
+document.getElementById("resolved-tickets").textContent = resolvedTickets;
+
+
+        if (data.tickets.length === 0) {
+            ticketsList.textContent = "There are no tickets yet.";
+            return;
+        }
+
+        ticketsList.innerHTML = "";
+
+        
+data.tickets.forEach((ticket) => {
+    const ticketCard = document.createElement("div");
+    ticketCard.className = "ticket-card";
+
+    // Ticket header
+    const header = document.createElement("div");
+    header.className = "ticket-card-header";
+
+    const title = document.createElement("h2");
+    title.className = "ticket-subject";
+    title.textContent = ticket.subject;
+
+    const ticketId = document.createElement("span");
+    ticketId.className = "ticket-id";
+    ticketId.textContent = `#${ticket.id}`;
+
+    header.append(title, ticketId);
+
+    // Priority and status badges
+    const badges = document.createElement("div");
+    badges.className = "ticket-badges";
+
+    const priority = document.createElement("span");
+    priority.className = `ticket-badge priority-${ticket.priority.toLowerCase()}`;
+    priority.textContent = ticket.priority;
+
+    const statusBadge = document.createElement("span");
+    statusBadge.className = `ticket-badge status-${ticket.status.toLowerCase().replaceAll(" ", "-")}`;
+    statusBadge.textContent = ticket.status;
+
+    badges.append(priority, statusBadge);
+
+    // Description
+    const description = document.createElement("p");
+    description.className = "ticket-description";
+    description.textContent = ticket.description;
+
+    // Employee and category information
+    const details = document.createElement("div");
+    details.className = "ticket-details";
+
+    const employee = document.createElement("span");
+    employee.textContent = `Employee: ${ticket.username}`;
+
+    const category = document.createElement("span");
+    category.textContent = `Category: ${ticket.category}`;
+
+    details.append(employee, category);
+
+    // Ticket dates
+    const dates = document.createElement("div");
+    dates.className = "ticket-dates";
+
+    const created = document.createElement("span");
+    created.textContent = `Submitted: ${ticket.created_at}`;
+
+    const updated = document.createElement("span");
+    updated.textContent = `Last updated: ${ticket.updated_at}`;
+
+    dates.append(created, updated);
+
+    // Status dropdown
+    const statusSection = document.createElement("div");
+    statusSection.className = "ticket-status-section";
+
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Update Status";
+
+    const statusSelect = document.createElement("select");
+
+    const statuses = [
+        "Open",
+        "In Progress",
+        "Waiting on Employee",
+        "Resolved",
+        "Closed"
+    ];
+
+    statuses.forEach((statusOption) => {
+        const option = document.createElement("option");
+        option.value = statusOption;
+        option.textContent = statusOption;
+
+        if (statusOption === ticket.status) {
+            option.selected = true;
+        }
+
+        statusSelect.appendChild(option);
+    });
+
+    statusLabel.appendChild(statusSelect);
+    statusSelect.addEventListener("change", () => {
+        updateTicketStatus(ticket.id, statusSelect.value);
+    });
+
+    statusSection.appendChild(statusLabel);
+
+    // Assemble ticket card
+    ticketCard.append(
+        header,
+        badges,
+        description,
+        details,
+        dates,
+        statusSection
+    );
+
+    ticketsList.appendChild(ticketCard);
+});
+    } catch (error) {
+        ticketsList.textContent = error.message;
+    }
+}
+
+// Update a ticket's status
+async function updateTicketStatus(ticketId, newStatus) {
+    try {
+        const response = await fetch(`/admin/tickets/${ticketId}/status`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                status: newStatus
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to update ticket status.");
+        }
+
+        alert(`Ticket #${ticketId} updated to ${newStatus}.`);
+        
+        loadAdminTickets();
+
+    } catch (error) {
+        alert(error.message);
+        loadAdminTickets();
+    }
+}
+        // Submit a new support ticket
+const ticketForm = document.getElementById("ticket-form");
+const ticketMessage = document.getElementById("ticket-message");
+
+ticketForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const ticketData = {
+        subject: document.getElementById("ticket-subject").value.trim(),
+        description: document.getElementById("ticket-description").value.trim(),
+        category: document.getElementById("ticket-category").value,
+        priority: document.getElementById("ticket-priority").value
+    };
+
+    const submitButton = ticketForm.querySelector("button[type='submit']");
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    ticketMessage.textContent = "";
+
+    try {
+        const response = await fetch("/tickets", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(ticketData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to submit ticket.");
+        }
+
+        ticketMessage.textContent =
+            `Ticket #${data.ticket_id} submitted successfully!`;
+
+        ticketMessage.style.color = "green";
+
+        ticketForm.reset();
+
+    } catch (error) {
+        ticketMessage.textContent = error.message;
+        ticketMessage.style.color = "red";
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Ticket";
+    }
+});
     </script>
 </body>
 </html>

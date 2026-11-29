@@ -52,8 +52,8 @@ def require_login(request: Request):
 
     return request.session["user_id"]
 
-    def require_admin(request: Request):
-        user_id = require_login(request)
+def require_admin(request: Request):
+    user_id = require_login(request)
 
     with get_connection() as connection:
         user = connection.execute(
