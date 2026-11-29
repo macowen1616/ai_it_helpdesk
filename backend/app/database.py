@@ -37,6 +37,11 @@ def initialize_database():
                 ALTER TABLE users
                 ADD COLUMN role TEXT NOT NULL DEFAULT 'employee'
             """)
+        if "email" not in column_names:
+            connection.execute("""
+                ALTER TABLE users
+                ADD COLUMN email TEXT
+            """)
 
         # Store IT support tickets.
         connection.execute("""

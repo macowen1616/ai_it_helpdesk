@@ -2,12 +2,13 @@ import os
 import time
 from dotenv import load_dotenv
 from httpx import request
+from email_validator import validate_email, EmailNotValidError
 
 load_dotenv()
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from starlette.middleware.sessions import SessionMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, VerificationError
 
@@ -32,6 +33,9 @@ def home():
 def login_page():
     return FileResponse(FRONTEND_DIR / "login.html")
 
+@app.get("/register.html")
+def register_page():
+    return FileResponse(FRONTEND_DIR / "register.html")
 
 @app.get("/index.html")
 def dashboard_page():
@@ -71,6 +75,11 @@ def require_admin(request: Request):
 
 class LoginRequest(BaseModel):
     username: str
+    password: str
+
+class RegisterRequest(BaseModel):
+    username: str
+    email: EmailStr
     password: str
 
 class TicketRequest(BaseModel):
@@ -117,6 +126,58 @@ def login(credentials: LoginRequest, request: Request):
         "username": user["username"],
        "role": user["role"]
     }   
+
+@app.post("/register")
+def register(account: RegisterRequest):
+    username = account.username.strip()
+    email = account.email.strip().lower()
+    disposable_domains = {
+        "mailinator.com",
+        "tempmail.com",
+        "guerrillamail.com",
+        "10minutemail.com",
+        "yopmail.com",
+        "getnada.com"
+    }
+
+    email_domain = email.split("@")[-1]
+    
+
+    if email_domain in disposable_domains:
+        raise HTTPException(
+            status_code=400,
+            detail="Disposable email addresses are not allowed."
+        )
+
+    if len(username) < 3:
+        raise HTTPException(status_code=400, detail="Username must be at least 3 characters.")
+
+    if len(account.password) < 8:
+        raise HTTPException(status_code=400, detail="Password must be at least 8 characters.")
+
+    with get_connection() as connection:
+        existing_user = connection.execute(
+            "SELECT id FROM users WHERE username = ? OR email = ?",
+            (username, email)
+        ).fetchone()
+
+        if existing_user:
+            raise HTTPException(
+                status_code=400,
+                detail="Username or email is already registered."
+            )
+
+        password_hash = password_hasher.hash(account.password)
+
+        connection.execute(
+            """
+            INSERT INTO users (username, email, password_hash, role)
+            VALUES (?, ?, ?, 'employee')
+            """,
+            (username, email, password_hash)
+        )
+
+    return {"message": "Account created successfully."}
 
 @app.post("/logout")
 def logout(request: Request):
