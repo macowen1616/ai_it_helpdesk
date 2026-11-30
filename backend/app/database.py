@@ -43,6 +43,12 @@ def initialize_database():
                 ADD COLUMN email TEXT
             """)
 
+        if "is_active" not in column_names:
+            connection.execute("""
+                ALTER TABLE users
+                ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1
+            """)
+
         # Store IT support tickets.
         connection.execute("""
             CREATE TABLE IF NOT EXISTS tickets (

@@ -1,3 +1,4 @@
+from multiprocessing.dummy import connection
 import os
 import time
 from dotenv import load_dotenv
@@ -54,7 +55,22 @@ def require_login(request: Request):
             detail="Please log in to access this resource."
         )
 
-    return request.session["user_id"]
+    user_id = request.session["user_id"]
+
+    with get_connection() as connection:
+        user = connection.execute(
+            "SELECT is_active FROM users WHERE id = ?",
+            (user_id,)
+        ).fetchone()
+
+    if user is None or not user["is_active"]:
+        request.session.clear()
+        raise HTTPException(
+            status_code=403,
+            detail="Your account is inactive. Contact an administrator."
+        )
+
+    return user_id
 
 def require_admin(request: Request):
     user_id = require_login(request)
@@ -104,6 +120,11 @@ def login(credentials: LoginRequest, request: Request):
             status_code=401,
             detail="Incorrect username or password."
         )
+    if not user["is_active"]:
+        raise HTTPException(
+            status_code=403,
+            detail="This account has been deactivated. Contact an administrator."
+    )
 
     try:
         password_hasher.verify(
@@ -348,6 +369,73 @@ def get_tickets(request: Request):
 
     return {
         "tickets": [dict(ticket) for ticket in tickets]
+    }
+
+@app.get("/admin/users")
+def get_admin_users(request: Request):
+    require_admin(request)
+
+    with get_connection() as connection:
+        users = connection.execute(
+            """
+            SELECT id, username, email, role, is_active, created_at
+            FROM users
+            ORDER BY created_at DESC
+            """
+        ).fetchall()
+
+    return {
+        "users": [dict(user) for user in users]
+    }
+
+@app.patch("/admin/users/{user_id}/status")
+def update_user_status(user_id: int, request: Request):
+    admin_id = require_admin(request)
+
+    if user_id == admin_id:
+        raise HTTPException(
+            status_code=400,
+            detail="You cannot deactivate your own account."
+        )
+
+    with get_connection() as connection:
+        user = connection.execute(
+    "SELECT id, is_active, role FROM users WHERE id = ?",
+    (user_id,)
+).fetchone()
+
+        if user is None:
+            raise HTTPException(
+                status_code=404,
+                detail="User not found."
+            )
+
+        new_status = 0 if user["is_active"] else 1
+
+        if new_status == 0 and user["is_active"]:
+            if user["role"] == "admin":
+                active_admins = connection.execute(
+                    """
+                    SELECT COUNT(*) AS total
+                    FROM users
+                    WHERE role = 'admin' AND is_active = 1
+                    """
+                ).fetchone()["total"]
+
+                if active_admins <= 1:
+                    raise HTTPException(
+                        status_code=400,
+                        detail="You cannot deactivate the last active administrator."
+                    )
+
+        connection.execute(
+            "UPDATE users SET is_active = ? WHERE id = ?",
+            (new_status, user_id)
+        )
+
+    return {
+        "message": "User account status updated.",
+        "is_active": new_status
     }
 
 @app.get("/admin/tickets")
