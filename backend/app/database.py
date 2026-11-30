@@ -17,15 +17,15 @@ def initialize_database():
         # Store employee accounts.
         connection.execute("""
             CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT NOT NULL UNIQUE,
-    password_hash TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'employee',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-)
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                role TEXT NOT NULL DEFAULT 'employee',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
         """)
 
-                # Add a role column to existing user databases.
+        # Add missing columns to existing user databases.
         columns = connection.execute(
             "PRAGMA table_info(users)"
         ).fetchall()
@@ -37,6 +37,7 @@ def initialize_database():
                 ALTER TABLE users
                 ADD COLUMN role TEXT NOT NULL DEFAULT 'employee'
             """)
+
         if "email" not in column_names:
             connection.execute("""
                 ALTER TABLE users
@@ -47,6 +48,12 @@ def initialize_database():
             connection.execute("""
                 ALTER TABLE users
                 ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1
+            """)
+
+        if "is_deleted" not in column_names:
+            connection.execute("""
+                ALTER TABLE users
+                ADD COLUMN is_deleted INTEGER NOT NULL DEFAULT 0
             """)
 
         # Store IT support tickets.
@@ -63,4 +70,23 @@ def initialize_database():
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (user_id) REFERENCES users(id)
             )
+        """)
+
+        # Store secure password-reset tokens.
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS password_resets (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                token_hash TEXT NOT NULL UNIQUE,
+                expires_at TIMESTAMP NOT NULL,
+                used_at TIMESTAMP,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            )
+        """)
+
+        # Improve password-reset token lookups.
+        connection.execute("""
+            CREATE INDEX IF NOT EXISTS idx_password_resets_user_id
+            ON password_resets(user_id)
         """)

@@ -142,6 +142,22 @@
         .login-link a:hover {
             text-decoration: underline;
         }
+
+        .forgot-password {
+    margin-top: -10px;
+    margin-bottom: 20px;
+    text-align: right;
+    font-size: 12px;
+}
+
+.forgot-password a {
+    color: #4776a8;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
     </style>
 </head>
 
@@ -169,12 +185,16 @@
 
             <label for="password">Password</label>
             <input
-                type="password"
-                id="password"
-                name="password"
-                autocomplete="current-password"
-                required
-            >
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+                >
+
+<div class="forgot-password">
+    <a href="/forgot-password.html">Forgot password?</a>
+</div>
 
             <div class="error" id="error-message" role="alert"></div>
 

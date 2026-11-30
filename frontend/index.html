@@ -1157,6 +1157,7 @@ data.tickets.forEach((ticket) => {
 }
 
 
+
 async function loadAdminUsers() {
     const usersList = document.getElementById("admin-users-list");
 
@@ -1209,6 +1210,7 @@ async function loadAdminUsers() {
             status.className = "ticket-badge";
             status.textContent = user.is_active ? "Active" : "Inactive";
 
+            // Deactivate or reactivate button
             const actionButton = document.createElement("button");
             actionButton.type = "button";
             actionButton.textContent = user.is_active
@@ -1219,7 +1221,23 @@ async function loadAdminUsers() {
                 await updateUserStatus(user.id);
             });
 
-            userCard.append(header, details, status, actionButton);
+            // Delete button
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.addEventListener("click", async () => {
+                await deleteUser(user.id, user.username);
+            });
+
+            userCard.append(
+                header,
+                details,
+                status,
+                actionButton,
+                deleteButton
+            );
+
             usersList.appendChild(userCard);
         });
 
@@ -1227,6 +1245,7 @@ async function loadAdminUsers() {
         usersList.textContent = error.message;
     }
 }
+
 
 
 async function updateUserStatus(userId) {
@@ -1328,6 +1347,38 @@ ticketForm.addEventListener("submit", async (event) => {
         submitButton.textContent = "Submit Ticket";
     }
 });
+
+
+async function deleteUser(userId, username) {
+    const confirmed = confirm(
+        `Are you sure you want to delete the account "${username}"?\n\nThis account will be deactivated and anonymized. Its ticket history will be preserved.`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/admin/users/${userId}`, {
+            method: "DELETE"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to delete user.");
+        }
+
+        alert("User account deleted successfully.");
+
+        await loadAdminUsers();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+
     </script>
 </body>
 </html>
