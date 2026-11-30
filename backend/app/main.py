@@ -78,6 +78,10 @@ def login_page():
 def forgot_password_page():
     return FileResponse(FRONTEND_DIR / "forgot-password.html")
 
+@app.get("/reset-password.html")
+def reset_password_page():
+    return FileResponse(FRONTEND_DIR / "reset-password.html")
+
 @app.get("/register.html")
 def register_page():
     return FileResponse(FRONTEND_DIR / "register.html")
