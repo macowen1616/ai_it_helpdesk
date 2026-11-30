@@ -463,6 +463,62 @@ def get_all_tickets(request: Request):
         "tickets": [dict(ticket) for ticket in tickets]
     }
 
+@app.get("/admin/users")
+def get_all_users(request: Request):
+    require_admin(request)
+
+    with get_connection() as connection:
+        users = connection.execute("""
+            SELECT
+                id,
+                username,
+                email,
+                role,
+                is_active,
+                created_at
+            FROM users
+            ORDER BY created_at DESC
+        """).fetchall()
+
+    return {
+        "users": [dict(user) for user in users]
+    }
+
+@app.patch("/admin/users/{user_id}/status")
+def update_user_status(user_id: int, request: Request):
+    require_admin(request)
+
+    with get_connection() as connection:
+        user = connection.execute(
+            "SELECT id, is_active FROM users WHERE id = ?",
+            (user_id,)
+        ).fetchone()
+
+        if user is None:
+            raise HTTPException(
+                status_code=404,
+                detail="User not found."
+            )
+
+        if user_id == request.session["user_id"]:
+            raise HTTPException(
+                status_code=400,
+                detail="You cannot deactivate your own account."
+            )
+
+        new_status = 0 if user["is_active"] else 1
+
+        connection.execute(
+            "UPDATE users SET is_active = ? WHERE id = ?",
+            (new_status, user_id)
+        )
+
+    return {
+        "message": "User status updated successfully.",
+        "user_id": user_id,
+        "is_active": new_status
+    }
+
 @app.patch("/admin/tickets/{ticket_id}/status")
 def update_ticket_status(
     ticket_id: int,

@@ -386,7 +386,11 @@
             </div>
 
             <div class="nav-item" id="admin-nav" data-page="admin" hidden>
-             Admin dashboard
+                Admin dashboard
+            </div>
+
+            <div class="nav-item" id="users-nav" data-page="users" hidden>
+                User management
             </div>
             <div class="sidebar-spacer"></div>
             <div class="sidebar-note"><p class="sidebar-note-title">Need more help?</p><p>If your issue is urgent or not covered here, contact your IT support team.</p></div>
@@ -567,6 +571,21 @@
     <div id="admin-tickets-list"></div>
 </section>
 
+<!-- User Management Page -->
+<section class="content page-section" id="users-page" style="display: none;">
+    <p class="eyebrow">Administration</p>
+    <h1>User Management</h1>
+    <p class="intro">View employee accounts and manage account access.</p>
+
+    <div class="overview-heading" style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Registered Users</h2>
+        <button id="refresh-users-btn" type="button">Refresh Users</button>
+    </div>
+
+    <div id="admin-users-list">
+        <p>Loading users...</p>
+    </div>
+</section>
 
         </main>
     </div>
@@ -579,7 +598,8 @@ const pages = {
     "assistant": document.getElementById("assistant-page"),
     "tickets": document.getElementById("tickets-page"),
     "new-ticket": document.getElementById("new-ticket-page"),
-    "admin": document.getElementById("admin-page")
+    "admin": document.getElementById("admin-page"),
+    "users": document.getElementById("users-page")
 };
 
 navItems.forEach((item) => {
@@ -587,9 +607,12 @@ navItems.forEach((item) => {
         const selectedPage = item.dataset.page;
 
         // Prevent employees from opening the admin page
-        if (selectedPage === "admin" && adminNav.hidden) {
+        if (
+            (selectedPage === "admin" || selectedPage === "users") &&
+                adminNav.hidden
+            ) {
             return;
-        }
+                }
 
         // Hide all pages
         Object.values(pages).forEach((page) => {
@@ -604,6 +627,11 @@ navItems.forEach((item) => {
 if (selectedPage === "admin") {
     loadAdminTickets();
 }
+
+if (selectedPage === "users") {
+    loadAdminUsers();
+}
+
         // Update active sidebar item
         navItems.forEach((navItem) => {
             navItem.classList.remove("active");
@@ -636,6 +664,7 @@ if (selectedPage === "admin") {
         const usernameDisplay = document.getElementById("username-display");
         const userAvatar = document.getElementById("user-avatar");
         const adminNav = document.getElementById("admin-nav");
+        const usersNav = document.getElementById("users-nav");
 
 async function loadCurrentUser() {
     try {
@@ -653,6 +682,7 @@ async function loadCurrentUser() {
 
         if (user.role === "admin") {
             adminNav.hidden = false;
+            usersNav.hidden = false;
         }
 
     } catch (error) {
@@ -1123,6 +1153,98 @@ data.tickets.forEach((ticket) => {
 });
     } catch (error) {
         ticketsList.textContent = error.message;
+    }
+}
+
+
+async function loadAdminUsers() {
+    const usersList = document.getElementById("admin-users-list");
+
+    usersList.textContent = "Loading users...";
+
+    try {
+        const response = await fetch("/admin/users");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to load users.");
+        }
+
+        if (data.users.length === 0) {
+            usersList.textContent = "There are no registered users.";
+            return;
+        }
+
+        usersList.innerHTML = "";
+
+        data.users.forEach((user) => {
+            const userCard = document.createElement("div");
+            userCard.className = "ticket-card";
+
+            const header = document.createElement("div");
+            header.className = "ticket-card-header";
+
+            const username = document.createElement("h2");
+            username.className = "ticket-subject";
+            username.textContent = user.username;
+
+            const userId = document.createElement("span");
+            userId.className = "ticket-id";
+            userId.textContent = `#${user.id}`;
+
+            header.append(username, userId);
+
+            const details = document.createElement("div");
+            details.className = "ticket-details";
+
+            const email = document.createElement("span");
+            email.textContent = `Email: ${user.email || "Not provided"}`;
+
+            const role = document.createElement("span");
+            role.textContent = `Role: ${user.role}`;
+
+            details.append(email, role);
+
+            const status = document.createElement("span");
+            status.className = "ticket-badge";
+            status.textContent = user.is_active ? "Active" : "Inactive";
+
+            const actionButton = document.createElement("button");
+            actionButton.type = "button";
+            actionButton.textContent = user.is_active
+                ? "Deactivate"
+                : "Reactivate";
+
+            actionButton.addEventListener("click", async () => {
+                await updateUserStatus(user.id);
+            });
+
+            userCard.append(header, details, status, actionButton);
+            usersList.appendChild(userCard);
+        });
+
+    } catch (error) {
+        usersList.textContent = error.message;
+    }
+}
+
+
+async function updateUserStatus(userId) {
+    try {
+        const response = await fetch(`/admin/users/${userId}/status`, {
+            method: "PATCH"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to update user status.");
+        }
+
+        await loadAdminUsers();
+
+    } catch (error) {
+        alert(error.message);
     }
 }
 
